@@ -1,317 +1,36 @@
-# Work Log Backfill: 2026 (Jan 1 – Nov 30)
+CORRECTIONS TO THE 2026 WORK LOG BACKFILL
 
-Nov 30, 2026 · @Kalki
+Apply these corrections to the work log before you use it for any weekly report. Where an entry conflicts with this list, this list wins.
 
-Rebuilt from Claude chat history so the weekly reporting agent can fill in the missing weeks. Weeks run Monday–Sunday.
+GENERAL RULE
+- An item counts as done only if the log marks it "(done)" or I confirm it. Everything else was planned, scheduled or in progress. Never report a plan, a to-do item or a scheduled meeting as something that happened.
+- Scheduled items stay scheduled unless I confirm they happened. This includes the Oct 20 CFD audit demo and the Oct 21 UQ surrogate status presentation.
 
-## Read me first
+SPECIFIC CORRECTIONS
+1. HEX report (Aug 17–23): I was drafting a comprehensive HEX report with a junior engineer and an intern. It was in progress in August. Do not say it was finished, delivered or presented.
 
-- **No chats exist before Sun Mar 8, 2026.** Jan 1 – Mar 7 can't be rebuilt from this source.
-- Entries come from chat summaries. They show what was discussed or planned that day, not always confirmed completion. **(done)** marks items reported as finished in the chat. Some chats ran for weeks; those items sit on the week the work was discussed.
-- **Out of office:** about Mar 27 – Apr 4 (Bay Area trip); May 15 – 24 (vacation); Jul 13 – 30 (Las Vegas → Bay Area → Tahoe trip; partial days planned Jul 13–14); Sep 7 – 18 (family care leave requested); about Nov 19 – 26 (travel). Mar 22–26 was hotel travel (purpose not stated). Fri Apr 10, normally a day off, was a work day. Coming up: last workday Dec 10, back about Jan 5.
-- **Side tools** (Program Dashboard Suite, Surrogate Modeling Toolkit, Parametric Optimization Driver, parity plot tool, dm-postproc, DataLab, Org Chart tool) were described as built on personal time on a personal machine. Hangar was also started on a personal machine (September) with a plan to port it to an LM workstation. Decide how to frame these before they go into a work report.
-- Volunteer work outside LM (Viking lander data, November) is listed separately at the end.
-- Colleague names were mostly not captured; roles are used instead.
+2. Colleague report reviews (Aug 15): Reviewing colleagues' reports and sending feedback was on my to-do list that day. Do not report it as done. Treat the whole Aug 15 list as planned work.
 
-## Snapshot: roles and workstreams
+3. "AI in Aerosciences" slide (Nov 18): I prepared the slide for my senior manager's director-level meeting. I never got an invite, and I don't know whether the slide was shown. Do not say I presented it or that it was presented.
 
-- **HEX** (hybrid experimental tilt-wing, rotors at the wingtips): aero lead. KPPs are cruise drag and hover download. Through spring: powered aero database (PAD) with virtual disk; cruise and hover point performance (STAR-CCM+ RANS, then Helios); Krueger and wing seal gap study; aero-balanced flap/aileron redesign; exhaust duct trade with thermal; bay door and landing gear hinge moments for structures/loads; Gantt timelines for CDR and PSTB first flight. After CDR part one: CoSim transition, PSTB hover download, 2D flap concept matrices, bay door suction and venting, H-tail buffeting, cruise data for the RDM team, Helios vs STAR cruise drag/speed reconciliation, nacelle heat exchanger/fan momentum drag, performance analysis (V\_max, endurance, range). HEX paused in late November until the new year.
-- **Dragonfly** (Titan rotorcraft; TDT2B wind tunnel correlation): CFD lead on 2B. Parity plots with ±10% bands, steady RANS vs IDDES/DES re-runs on worst cases, discrete blade analysis, freestream vs tunnel-wall study. Led two engineers and an intern by July; involvement dropped to minimal after August. Later outputs: TDT2B CFD chapter of the formal test report, a VFS paper, and a self-initiated pressure-tap UQ surrogate (October).
-- **CoSim / Virtual Flight Test:** learning GENHEL and the controls loop; owns output visualization; proposed the name Virtual Flight Test (Oct 29).
-- **AI enablement:** 8-session agentic coding course (Codex CLI on LM's Genesis gateway, two cohorts of about 15); Codex setup guide; monthly AI Workflow Automation Show-and-Tell for about 40 Aerosciences engineers (first session Nov 11); director-level "AI in Aerosciences" slide (Nov 18); CFD audit automation agent (STAR-CCM+ Java macro + agent); Hangar (LLM-assisted input deck workspace, RCAS first); weekly reporting agent; CASPr team data app; Codex cost tracker.
-- **Teaching and outreach:** Hands-On CFD Workshop for propulsion CAD engineers (weekly from October; three sessions by late November); point of contact for a student CFD capstone; intern mentoring.
-- **Process proposals:** CFD pipeline framework (Builder/Fixer, Overseer/Integrator, Detective/Analyst); AI/ML literacy training pilot; Oct 15 email to senior manager with three CFD efficiency ideas (CAD engineers own geometry cleanup; GenHel histogram binning; surrogates fill RDM square matrices). November estimates: CAD cleanup costs about a quarter of a CFD engineer-year; about half of runs get rerun; a \~400-case HEX request was cut about 33% with surrogate modeling.
-- **Org changes:** May reorg moved the previous manager to senior manager (leads Aerosciences); new direct manager from aero performance now leads performance and computational aero. Team grew from about 6 to 10–12 by July; the new people are not CFD specialists.
+4. STAR-CCM+ mesh audit walkthrough (Nov 18): This was a planned walkthrough with agents for a colleague. Do not report it as held.
 
-## HEX CDR date as it moved
+5. CoSim output visualization: I do NOT own CoSim output visualization. I only said I was interested in contributing on the output side and floated a GENHEL output dashboard idea. Remove any "owns output visualization" wording.
 
-| Chat date | CDR target as stated |
-| --- | --- |
-| Mar 24 | Early May |
-| Apr 8–17 | About 2 months out (≈ mid-June) |
-| Apr 26 | Floor late May, ceiling late June (co-sim loads on the critical path) |
-| Apr 28 | Push to pull end-of-June CDR in to end of May; Kalki argued for phased delivery |
-| Jun 13–16 | About 4–8 weeks out |
-| Jul 2 | About 3 weeks out (mid-July) |
-| Jul 12 | Moved from mid-July to August |
-| Later notes | CDR part one recorded as completed mid-May |
-| Oct 27 | CDR part two date unclear; about 2–3 weeks out (earlier said second week of November) |
-| Late Nov | HEX paused; expected to resume in the new year |
+6. CoSim naming: The "Virtual Flight Test" (VFT) name was brainstormed and was never finalized. Call the effort "CoSim" everywhere, and do not use VFT as its name.
 
-## Week-by-week log
+7. Hangar: I built the parts I could on my personal machine and tested them on personal time. I then ported Hangar to my LM workstation and continued development there. Describe it that way. Do not call it a purely personal-machine project.
 
-### Feb 16 – Mar 8
+8. Tools built on personal time: I built and tested these tools on my personal time. Some were then used heavily in program work:
+   - Program Dashboard Suite: used heavily on HEX.
+   - Parity plot tool: used heavily for Dragonfly plotting, especially parity plots.
+   Report this program use. Do not describe these two tools as side projects with no adoption. For my other personal-time tools (Surrogate Modeling Toolkit, Parametric Optimization Driver, dm-postproc, DataLab, Org Chart tool), the log doesn't confirm program use. Ask me before claiming any.
 
-- No chat records until Sun Mar 8.
-- Mar 8: explored agentic workflows, including an agent that compares "prediction" and "truth" CSVs by case ID to flag cases needing re-prediction.
+REMOVE ENTIRELY
+9. Family care leave: Remove every mention of it, including the Sep 7–18 out-of-office entry, the Sep 1 leave request, the "leave requested" label on the Sep 7–13 week, and the related item in the gaps section. Keep the Sep 7–13 Hangar work as normal entries.
 
-### Mar 9 – 15
+10. Viking lander work: Remove every mention of the Viking lander or NASA/SETI volunteer work. Leave it out of every report.
 
-- No work-specific chats (career-level research only).
-
-### Mar 16 – 22
-
-- Sun Mar 22: reviewed own document set: Dragonfly lessons-learned report "Compressing the Incompressible", several exec briefing versions, a technical ownership framework for pressure-error modeling, and a HEX aero-thermal workflow assessment. All still drafts, to be finalized when the programs wrap.
-- Set up monthly check-ins with manager.
-
-### Mar 23 – 29 (traveling Mar 22–26; trip starts Fri Mar 27)
-
-- **Dragonfly:** finalized the TDT2B CFD section report and results presentation (due Mar 25). Results flow: parity framework → overall agreement vs ±10% bands → test uncertainty bounds → discrepancy investigation with IDDES/DES → mission-relevant filtering → error mapped across velocity space → pressure and metric comparisons → steady-to-DES improvement on worst cases.
-- **Dragonfly:** justified mesh consistency between the 2A analysis (full-scale half-span, colleague's model) and 2B (half-scale full-span).
-- **HEX:** weekly team meeting Mar 24: aero status and a walkthrough of the CDR presentation storyline. Blocked waiting on CAD cleanup from manager.
-- **Process:** defined CFD pipeline discretization (CAD cleanup → mesh → setup → run → post-process → present), with rotating roles so no single engineer owns every stage. Proposed metric: cases completed weighted by complexity (mesh size, resources). Plan: baseline, pilot with junior engineers, then show leadership.
-- Planned an uncertainty-quantification project for after vacation.
-
-### Mar 30 – Apr 5 (vacation)
-
-- Out of office.
-- Sun Apr 5: researched Krueger flaps for HEX (NASA 2017 Krueger-vs-slat computational design, DLR ADaMant vented bullnose Krueger, a low-Re study). Krueger span is set; iterating on Krueger and seal design.
-
-### Apr 6 – 12
-
-- **Dragonfly:** discrete blade vs DES gave about 20% Fz error reduction on worst cases; Mz trending not finished (bandwidth call). Customer satisfied with unsteady-level validation.
-- **Dragonfly:** rotor hub Mz vs in-plane force issue (CFD under-predicts root in-plane forces but matches Mz). Next step: check spanwise distribution.
-- **Dragonfly:** selected about 50 of \~1,000 cases with the largest |ΔFx| / |ΔFz| for unsteady re-runs (Fri Apr 10).
-- **HEX:** momentum drag and force-vs-thrust report sign conventions in STAR-CCM+; SL standard vs SL 95°F hot-day conditions; SpaceClaim nacelle XY scaling.
-- **HEX task list:** PAD case domain via Sobol sequencing and import of updated CAD; download and cruise drag mesh refinement with colleague review; structures/airframes aero requests (due end of April); timeline charts for both programs.
-- **HEX:** agreed CFD workflow split with a colleague. Kalki: CAD cleanup, case matrix, Design Manager inputs, thermal BCs, post-processing, tracking. Colleague: sim setup, meshing, interfaces, momentum drag, DM scripting, runs, surrogate. Mesh audit on the first 1–2 cases as a gate.
-- **HEX:** aero-thermal meeting prep: trim conditions from controls (SL 95, ISA 16k); CDR vs post-CDR thermal matrix; internal-component matrix (wing tilt 0, pitch ±20°, 6–12 kft, 200–250 kt, 80–100% NR); BC response surface idea.
-- **HEX:** found an undocumented data dependency (an upstream team needs low-fidelity aero data to set the cruise condition before point-performance runs). Added to the lessons-learned report.
-- **HEX:** defined how to find max cruise speed: aero DB sweep over CT, NR, altitude, speed and pitch; filter by engine power and FX/FZ trim from the unpowered DB; then Helios unsteady at the chosen point.
-- **HEX:** about 1 month behind due to late CAD deliveries, cleanup and meshing. Raised with the CFD tech fellow at the biweekly (Apr 9).
-- Conference abstract (test and CFD parts; a colleague writing the test portion) due in about 2–3 weeks.
-- Fri Apr 10: mandatory training (about 30 min); started HEX Gantt charts (CDR timeline, PSTB first flight), which led to the HTML drag-and-drop Gantt tool.
-- Planned initiatives: team weekly exec-summary pilot, own weekly summaries, automated Gantt charts; to pitch at the Monday 1:1. The Apr 6 career meeting with manager was missed and rescheduled.
-
-### Apr 13 – 19
-
-- **HEX:** exhaust duct protrusion trade. Flush saves about 0.5 ft² (\~4% drag) but fails on thermal, skin temperature and backflow. Ruled out flush; down-selecting among baseline, intermediate and an in-between option with the thermal lead (met Apr 14); loop in handling qualities.
-- **HEX:** spec sheet status definitions (Achieved / Target / TBD) for CDR readiness; SpaceClaim mid-surface loft.
-- **Program Dashboard Suite** (HTML; Gantt, vehicle specs, org chart, weight budget from Excel): prepared to present to the team (Apr 15); explored an STL 3D viewer tab.
-- Status Apr 17: PAD generation, mesh refinement, thermal/controls coordination, CFD workflow redesign in motion.
-- Apr 19: framed surrogate-modeling pitch: use existing Design Manager data, start with GP or gradient boosting, prove it on the HEX Sobol aero DB.
-
-### Apr 20 – 26
-
-- **HEX:** STAR-CCM+ extract-volume operation for nacelle internal volumes; SpaceClaim thicken for the merging-duct geometry; Helios meshing (SAMCart off-body vs KCFD near-body).
-- **Dragonfly:** wind tunnel vs freestream boundary conditions (stagnation inlet, static-pressure outlet) for the tunnel-wall study.
-- **Process:** split the CFD pipeline framework into Setup and Execution phases with role-by-role responsibilities; physics and report setup run in parallel in separate sims via part tagging.
-- Status Apr 26: Dragonfly 50–100 IDDES cases in progress; freestream vs tunnel execution delegated to two colleagues; CFD report and recorded presentation due end of May. HEX PAD, exhaust duct trade, engine FMU idea. Org Chart tool spec written; AI/ML training proposal drafted.
-
-### Apr 27 – May 3
-
-- Set up a daily/weekly routine in LM Navigator (morning plan, end-of-day report, Friday wrap-up and Gantt review); Power Automate for recurring Teams messages.
-- **HEX:** engine FMU co-simulation in STAR-CCM+; wrote a question list for the engine team (inputs/outputs, units, FMI version, timestep, initialization, .fmu file).
-- **HEX:** CDR risk dashboard concept. Schedule pressure to pull CDR to end of May; two weeks of reduced manpower (workshops); structures waiting on moments and pressures; about 10 maneuvers planned vs 2 at PDR. Proposed phased delivery.
-- **Dragonfly:** discrete blade plan for 8 rotors. Kalki: CAD cleanup, CW/CCW rotor templates, monitors, reports, blade motion, JavaScript automation, case downselect. Colleague: rotor placement, mesh and replicate, sliding mesh. Writeup and presentation due June 1.
-- **Training:** edited proposal (tool development about 1 month) and made a one-page summary; wrote the build prompt for the surrogate tool.
-- Parametric Optimization Driver spec (trim-constrained max-speed search with GP Bayesian optimization).
-- May 3: surrogate toolkit UI fix list; learned Flask/API/JSON basics for the team presentation.
-
-### May 4 – 10
-
-- **HEX CDR crunch outlook:** 200–400 CFD cases in a two-week window. Kalki owns sampling strategy, daily case management, issue diagnosis and escalation; coordinating runs with one colleague.
-- CFD optimization/sampling tool being applied to a high-speed vehicle trim problem.
-- Parametric Optimization Driver: 7-gate review process document, audit setup (v1.1.0), bug/UI fix list.
-- Surrogate Modeling Toolkit architecture planning; dashboard suite audit fixes (vendored SheetJS, default landing tab, help modal).
-
-### May 11 – 17 (pre-vacation)
-
-- **HEX (done):** nacelle heat-exchanger BCs; CDR vehicle Pointwise mesh; rotor performance export.
-- **HEX (open / handed off):** PAD debug runs and iteration count; bay-doors-open sim for hinge moments (actuator sizing); virtual disk setup; input deck handoff to a colleague.
-- **Dragonfly (done):** 12 unsteady sims submitted; ITP vs KDE blade comparison. **Open:** discrete blade setup handoff.
-- **Tools:** parity\_compare.html v1–v4; dm-postproc planned (Design Manager post-processing); STL-to-solid in SpaceClaim; surrogate toolkit sub-phase 1 built; dashboard Requirements tab (Cameo export) scoped.
-
-### May 18 – 24
-
-- Vacation.
-
-### May 25 – 31
-
-- Surrogate toolkit: prepared team presentation.
-- Parity plot tool: 9-feature enhancement spec.
-- Dashboard suite: Requirements tab spec.
-
-### Jun 1 – 7
-
-- **HEX (Jun 3):** 2D sims (replicate 3D geometry; new design); PAD: fix reports and coordinate systems, update virtual disk; distribute bay door data with updated coordinate systems. Wrote a script converting axis angles to STAR-CCM+ coordinate inputs.
-- Reviewed surrogate methods (Kriging and GPR overlap); concept for a C81-table surrogate (Mach, AoA ±180°, Re, airfoil shape parameters, adaptive sampling).
-
-### Jun 8 – 14
-
-- **HEX:** hinge coordinate systems for the NLG bay door, L/R MLG bay doors and left landing gear, with a Python script to compute STAR-CCM+ inputs.
-- **HEX to-do:** virtual disk BEM setup macro (2 rotors, C81 tables); 2D CFD drag comparison of pre-PDR vs CDR configs; CAD wing configs A–D (combinations of sealed Krueger and sealed trailing-edge flaperons).
-- **HEX:** aero-balanced flap mechanics and balance-nose gap literature; sent airfoil Cp data and clarified the sign convention.
-- **HEX (Jun 12):** update Krueger and wing seal geometry for the unpowered DB; extract coordinate vectors; simulate flap 121 (AoA × deflection); update virtual disk for the powered DB.
-
-### Jun 15 – 21
-
-- **HEX (Jun 16):** thermal group meeting: gave a range of cruise conditions (altitude, Mach, throttle) based on handling-qualities recommendations; plan to interpolate the drag balance from a few high-fidelity cases.
-- **HEX:** design team meeting: aero-balanced flaps/ailerons must be sealed; asked for a feasibility answer quickly. Flaps/ailerons currently produce too much drag; Krueger gaps vs drag and hinge moments under study.
-
-### Jun 22 – 28
-
-- Program Dashboard Suite v5.0.0: Status Report upgrade (POC and Customer columns, filters, Reference Files tab, tab reorder) and WBS subtask hierarchy. Both implemented with clean builds and passing tests.
-
-### Jun 29 – Jul 5
-
-- **HEX:** hover maneuver inputs for CFD (doublet vs chirp vs dwell).
-- **HEX status (Jul 2):** CDR about 3 weeks out. Krueger gap study (4 seal configs) → recommending LE+TE seal plus a mechanical stopper or actuator repositioning. 2D and 3D hinge moments disagree, so the uncertainty was flagged to leadership. Flap/aileron aero-balance redesign (peak thickness moved forward). PAD on HPC with a surrogate to cut case count. MLG bay door hinge moments and pressures for loads. Prism layer settings for y+ ≈ 1.
-- **Dragonfly:** managing two engineers and an intern (unsteady vs steady; tunnel vs freestream).
-- **Collaboration:** a colleague proposed merging tools into one codebase. Kalki's position: keep them separate (colleague's code collects and cleans data; Kalki's tools consume it downstream); a charge code and defined roles are needed first. Attended the colleague's demo as observer.
-- **Mentoring:** taught an intern Python project structure and the GitLab branch/merge-request workflow.
-- **DataLab:** v2.13.0 (Stabilization A) shipped; Phase 19 (statistical diagnostics) next; team audit found 15 issues, so a fix pass comes before new features. Prepped for the Monday code review.
-- Team CFD post-processing desktop app planning (4 engineers; Kalki as PM and front end; Electron + Flask + PyInstaller).
-- Prepped for the Mon Jul 6 manager meeting: team capacity and developing new hires.
-
-### Jul 6 – 12
-
-- Mon Jul 6: manager meeting on team capacity and developing new hires.
-- **HEX:** stowed (flush) bay doors see suction loads above actuator limits. The cause is external suction from fuselage curvature, not cavity flow. Options: upstream contouring, door edge geometry, through-holes to equalize pressure.
-- **HEX:** slat vs Krueger trade and the slat geometry workflow (Python transforms → SpaceClaim → STAR-CCM+).
-- **Weekly report (Jul 11–12):**
-  - Dragonfly TDT2B: unsteady vs steady correlation; freestream vs tunnel study found wall effects; full report write-up under way.
-  - HEX CoSim transition: fixed-RPM cases were inconclusive on Krueger effectiveness (rotor at the wrong RPM); variable-RPM powered cases running, results in about a week.
-  - HEX PSTB hover download: CoSim simplified geometry with a doublet input for handling qualities; STAR-CCM+ detailed geometry waiting on a virtual disk check, visuals and power required from CoSim.
-  - HEX 2D flap concept: Phase 1 (77 cases) and Phase 2 (308 cases) complete, pressure data extracted **(done)**.
-  - Risk raised for the chief engineer: the controls tool uses older geometry and steady point-performance data, and CoSim maneuvers disagree with it in transition (rotor pitching moment at lower RPM).
-- Built the HEX aero FTE forecast workbook for Aug–Dec 2026: 8 roles, 2.1 FTE per week.
-- HEX CDR moved from mid-July to August. Manager discussion covered director visibility and weekly report discipline.
-
-### Jul 13 – Aug 2 (trip Jul 13–30)
-
-- Out of office; partial workdays planned Jul 13–14.
-- Jul 28: compiled a standalone HEX + Dragonfly context brief.
-- Aug 1–2: learning Flask blueprints and decorators to understand the surrogate toolkit code.
-
-### Aug 3 – 9
-
-- Surrogate toolkit walkthrough: confirmed it is a single-page app; five unused route files and empty middleware stubs are safe to remove.
-- **HEX:** internal aerodynamic balance leakage model, η = 1/(1+2r²) with r = nose gap / vent gap. A small nose gap with a large vent keeps the balance effective. Flagged spanwise end leakage and sliding end seals as design concerns.
-- Cavity resonance (Helmholtz) concepts for bay/cavity work.
-- Sun Aug 9 plan: weekly report first; HEX aircraft 23 cruise and hover sims, run submissions, updated point model in transition, powered H-stab settings; Codex update.
-
-### Aug 10 – 16
-
-- Unsteady time-step sizing (steps per convective time unit); Q-criterion iso-surfaces for wake visualization.
-- Sat Aug 15 tasks: horizontal stabilizer analysis; wing shed-vortex sim; weekly report; heat exchanger geometry update; reviewed colleagues' reports and sent feedback; simplified wing + flap model for maximum hinge moments (structures request).
-
-### Aug 17 – 23
-
-- **HEX:** co-authoring the comprehensive HEX report with a junior engineer and an intern; H-tail buffeting side studies; CFD cruise data for the RDM team; test-card maneuvers (doublets, dwells). Program continuation depends on funding (fallbacks V8 and S107).
-- **HEX:** specified a 2D airfoil/flap post-processing script (upper/lower split, Cp vs x/c, manifest-driven, long-format CSV).
-- **Dragonfly:** outlined the TDT2B CFD chapter of the formal test report (steady tunnel §9, domain sensitivity §10, unsteady §11) and drafted the lander body loads subsection.
-- **CoSim:** started learning GENHEL to contribute in co-sim team meetings.
-- **AI tooling:** installed Node and Codex CLI on an HPC cluster through EFOSS; set up Claude CLI launchers for the US and Global endpoints; diagnosed Global-endpoint failures on Windows (NO\_PROXY mismatch) and drafted a post for LM AI channels; built Tab 3 (Architecture and Data Flow) of the training guide.
-- Aug 22 tasks: nacelle geometry file update; wrap up Dragonfly report; wrap up wing–fuselage interaction analysis; tutorial for a 45-minute agentic coding session. **Done:** Codex model profiles; airflow data parse/plot script.
-
-### Aug 24 – 30
-
-- **CoSim:** owns output visualization; scoped a GENHEL output dashboard (trim, 6-DOF time histories, stability, rotor loads).
-- **AI tooling:** designed a Codex session cost tracker (GitLab-hosted pricing file, append-only ledger); scripting with `codex exec`; Power Automate trigger for the weekly status flow; RHEL workstation terminal setup.
-- **Training:** 8-session agentic coding course. Sessions 1–2 done; sessions 3–4 (Mon/Wed) cover CLI install, each run twice for two cohorts of about 15. Set the credential and certificate folder conventions.
-
-### Aug 31 – Sep 6
-
-- Chose Codex over Cline as the primary teaching tool (team of about 11); walked through Cline vs Codex sandboxing.
-- **CASPr** (team React/Flask CFD data app): generic `/api/data` endpoint, table and Plotly chart front end, merge request to a colleague's branch; YAML sidecar for renaming column headers.
-- **HEX:** momentum drag validation case (pipe with a contraction). Local thrust reports closed within about 4% of the wall-force integral; the ṁ·V∞ correction over-corrected.
-- Built a GPR teaching script (CL vs α) for a session.
-- **Hangar** (personal machine): LLM-assisted RCAS input deck tool aimed at a 45-minute demo at the monthly CFD user group. Phase 1 done (schema spec covering 14 screens and 49 fields, XH59 answer key, intermediate representation); phase 2 parser and renderer started.
-- Sep 1: requested family care leave for Sep 7–18.
-
-### Sep 7 – 13 (leave requested Sep 7–18)
-
-- Hangar chats continue in this window: token-cost diagnosis and tasking-file pruning; three-agent defect pass (12 defects) merged to main; reframed as a multi-bay workspace with RCAS as bay one; documentation cleanup (11 commits); provenance spec frozen; phases renumbered (3 = editor, 4 = LLM pane); work moved to Codex to manage usage limits.
-
-### Sep 14 – 20
-
-- Volunteered, alongside a colleague, as point of contact for a student's CFD capstone at the senior manager's request.
-- **Hangar:** phase 4 (LLM pane) design: "oracle" agent, exact-text patch anchoring, sandbox rules, checkpoints 4.0–4.8. Walkthrough to onboard a colleague with RCAS experience as domain expert. Checkpoint 4.4: Genesis route matrix (5 models, US and Global), caching behavior, cost policy.
-
-### Sep 21 – 27
-
-- **HEX:** cruise drag story across pre-PDR, post-PDR and pre-CDR. Airframe drag at 1.4° pitch: Helios 9.8, STAR steady 9.2, STAR unsteady 8.5 ft², plus 1 ft² momentum drag. 0.1 ft² ≈ 1 kt, and 9.2 ft² ≈ 250 kt. The 2 ft² Helios–STAR gap was traced to bookkeeping (internal duct forces) and shrank to about 0.5 ft². A \~20% lift difference stays open.
-- Contributed slides on working securely with enterprise LLMs (global agent instructions file; Hangar classification gating).
-- **Hangar:** checkpoints 4.7–4.8 rulings (diagnostic delta in edit review; read-only Review role).
-
-### Sep 28 – Oct 4
-
-- **HEX:** nose landing gear bay door venting; prepared questions for structures/mechanisms (hinge moment margin, latch preload, worst-case condition, vent placement).
-- **HEX (Sep 29):** Helios predicts about 240 kt cruise, STAR 253–255 kt; STAR under-predicts fuselage drag by 1–1.5 ft². Momentum drag estimates: NACA flush inlets \~0.54 ft², nacelle inlets \~0.70 ft², about 1.24 ft² worst case vs the 0.3 ft² placeholder. Two-week deliverable: expected cruise speed.
-- **HEX (Oct 1):** nacelle heat exchanger/fan diagnosis. The spinner opening vents 2.435 lb/s forward, the fan bypass recirculates about 0.8 lb/s, and total momentum drag is 44.8 lbf. Sent follow-up checks to the simulation agent.
-- CoSim: chirp vs dwell input methods.
-
-### Oct 5 – 11
-
-- Designed a weekly reporting agent (Genesis agent; Mon–Thu check-ins; Thursday report in the manager's format).
-- **CFD audit automation:** met the AI champion and Dragonfly lead on approach; committed to a working demo the following week.
-- Oct 8: manager offered to set up a director meeting (director traveling about 3 weeks).
-
-### Oct 12 – 18
-
-- **HEX:** vented landing gear bay door. Steady CFD hinge moment dropped from 530 to 40 ft·lb at 250 kt (convergence check pending). Helmholtz and filling-time hand calcs; unsteady run plan.
-- **HEX (Oct 13):** reviewed the performance analysis (V\_max, best endurance, best range) built from 123 CFD cases and a GP surrogate. Issues found: Np = 100% assumption, 8 kft power-coefficient bias, and V\_max shown as met at 250 kt while the 14 kft case is 10 shp short.
-- **Dragonfly / VFS paper:** TDT2B discrete blade plan with a colleague (Kalki: prep and case selection; colleague: sim audit). The TDT2B case study (68-hour weeks) fed the audit effort.
-- **CFD audit agent:** a Java macro in STAR-CCM+ (hosted on GitLab) extracts the sim for an agent to review; Hangar gets an audit bay.
-- **Teaching:** Hands-On CFD Workshop curriculum for propulsion CAD engineers; agentic coding session on Git plus AGENTS.md/CLAUDE.md.
-- **Oct 15:** emailed the senior manager three CFD workflow improvements (CAD engineers own geometry cleanup; GenHel histogram binning; surrogates fill RDM square matrices).
-- **Hangar:** phase 5 assistant-pane checkpoints (readability, usage and cost visibility, cost tab).
-- Oct 17: started a self-initiated TDT2B pressure-tap UQ surrogate framework (synthetic data first).
-- Oct 12 tasks: CFD course announcement; landing gear vent email; Dragonfly teaching meeting; HPC cleanup; nacelle internal flow geometry; send CDR deck; RDM surrogate modeling.
-
-### Oct 19 – 25
-
-- Mon Oct 19 deadlines: nacelle thermal analysis (exhaust duct geometry, fan curve, hover and cruise runs); VFS paper review; vent-analysis data extraction.
-- Tue Oct 20: CFD audit demo. Wed Oct 21: UQ surrogate status presentation.
-- **HEX:** power validation found the STAR case ran at the wrong CT (0.059 vs 0.048–0.049). The STAR power comparison was withdrawn pending a matched-CT rerun.
-
-### Oct 26 – Nov 1
-
-- **HEX:** fan thrust estimate (25 in² exit, 2,400 CFM → about 22 lbf at sea level, 17 lbf at 8 kft). CDR part two date unclear (about 2–3 weeks). Proposed a simplified one-week heat exchanger cooling analysis instead of thermal's three-week estimate.
-- **CoSim:** chose the name Virtual Flight Test (VFT).
-- Asked to present HEX vehicle changes at the CFD monthly meeting (week of Nov 2).
-
-### Nov 2 – 8
-
-- HEX vehicle-changes presentation at the CFD monthly meeting (planned).
-- **CoSim / VFT:** learned the controls architecture (Helios ↔ RCAS ↔ flight control loop for time-accurate maneuvers).
-- Nov 8 plan: learn Databricks; write a self-help setup guide for the Claude/Anthropic apps and CLIs; weekly report.
-
-### Nov 9 – 15
-
-- **Show-and-Tell #1 (Nov 11):** "Automating Your Engineering Workflow with AI" for about 40 Aerosciences engineers; 12-slide deck plus a notes PDF.
-- **Training:** restructured the course into Orientation, Setup and Implementation (idea intake plus voting); 45-minute session run sheet; Codex setup guide page for Windows/Git Bash that generates config files from a user's tokens.
-- **RCAS demo:** Harrington coaxial rotor hover input package from public NACA data (geometry digitized, run spec written) and an HTML rotor report.
-- HPC Python fix (`tomli` on Python 3.10) and SSH config.
-
-### Nov 16 – 22 (travel about Nov 19–26)
-
-- **Nov 18:** "AI in Aerosciences" slide in the senior manager's director-level presentation. Message: output outpaces review, so build in verification. Proposed pilot metric: simulations run per production-ready result, plus HPC cost.
-- Demoed a STAR-CCM+ mesh audit with agents for a colleague: staged gates, changes made on a copy, mesh delta, CCM/initial-condition extraction, slide agent.
-
-### Nov 23 – 29
-
-- Nov 23: joined the senior-manager-arranged Claude Code/Codex setup meeting for a new intern, then stepped back.
-- **Blade lofting pipeline:** Python rebuild of the blade surface after the SpaceClaim loft failed; steps 0–4 done, valid STEP solid, 116 tests passing. Met colleagues on mesh settings and the lofting update (Kalki: individual rotor; colleague: full vehicle).
-- **CFD workshop:** three weekly sessions done with propulsion CAD engineers, who are moving toward owning geometry cleanup.
-- HEX paused until the new year.
-
-### Nov 30
-
-- Built an "Agentic Coding Journey" slide (7 stages) and an agent orchestration map; planning a repos reorganization into programs, roles and reports.
-- Met William Karavites (AI Enablement); call with Trevor M. Sands set for Wednesday.
-
-## Gaps to fill or confirm
-
-- Jan 1 – Mar 7: no data.
-- Thin weeks: Mar 9–15, May 25–31, Jun 22–28, Jul 13 – Aug 2 (trip).
-- **HEX CDR conflict:** later notes say CDR part one finished in mid-May, but June–July chats still treat CDR as upcoming (mid-July, then August). Confirm which review each date refers to.
-- Sep 7–18 leave: requested; confirm whether it was approved and taken, since Hangar work shows up in that window.
-- Outcomes never confirmed in chat: Dragonfly end-of-May / June 1 report and TDT2B test report delivered; conference abstract and VFS paper submitted; exhaust duct down-select; vented bay door unsteady result; STAR matched-CT rerun; Oct 20 and Oct 21 presentation outcomes; HEX talk at the CFD monthly; HEX CDR part two held; AI/ML training pilot launch.
-
-## Background only (keep out of status reports)
-
-- Pursuing Staff Engineer promotion; monthly 1:1s used to track criteria.
-- Senior manager feedback (early July): be more decisive (give ballpark direction instead of "more analysis needed"), delegate stretch work, be more vocal in cross-functional meetings.
-- Volunteer work outside LM (Nov 15–23): AI-assisted digitization of Viking lander GCMS data with NASA Ames and SETI scientists; named digitization lead.
+STILL OPEN (ask me before reporting)
+- HEX CDR dates: Later notes say CDR part one finished in mid-May, but June–July chats still treat CDR as upcoming (mid-July, then August). Ask me which review each date refers to.
+- Anything listed under "Gaps to fill or confirm" in the log.

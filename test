@@ -93,3 +93,10 @@ Same plot types. Runs: V2.5/V4.5/V6.0/V7.5 at +20°; V4.5 and V7.5 at +60°.
 2. Plain-language narrative of all the slides as one cohesive story.
 3. A 3–4 sentence summary that ties in the vibration detection.
 4. Open questions and recommended next steps.
+
+Yes, check the tutorial folder on Mars, read-only. Don't open, modify, or run anything.
+For each colleague's subfolder (Troy, Sarah, Nathan), report:
+- Sim filename and last-modified time
+- Whether a mesh and solution exist
+- Any new geometry files (CAD, STEP, etc.) added since 11-28
+Then give me a one-line status per person, so I know where each one is starting today.

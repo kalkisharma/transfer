@@ -1,36 +1,54 @@
-CORRECTIONS TO THE 2026 WORK LOG BACKFILL
+TASK: Create the "Analysis Modernization" program in my repos folder and move three existing agents into it.
 
-Apply these corrections to the work log before you use it for any weekly report. Where an entry conflicts with this list, this list wins.
+CONTEXT
+I'm organizing my agent work folders into programs. This new program covers how analysis gets done across Aerosciences: teaching CFD and AI workflows, verification built into analysis, newer data and analysis methods (Databricks, surrogate modeling to cut case counts), supporting tooling, and measuring the impact.
 
-GENERAL RULE
-- An item counts as done only if the log marks it "(done)" or I confirm it. Everything else was planned, scheduled or in progress. Never report a plan, a to-do item or a scheduled meeting as something that happened.
-- Scheduled items stay scheduled unless I confirm they happened. This includes the Oct 20 CFD audit demo and the Oct 21 UQ surrogate status presentation.
+TARGET STRUCTURE
+repos/
+  analysis-modernization/
+    PROGRAM.md        program-level notes (contents below)
+    training/
+      <monthly AI meeting agent folder>
+      <AI teacher agent folder>
+      <intro to CFD agent folder>
 
-SPECIFIC CORRECTIONS
-1. HEX report (Aug 17–23): I was drafting a comprehensive HEX report with a junior engineer and an intern. It was in progress in August. Do not say it was finished, delivered or presented.
+Create only training/ for now. Do NOT create empty sub-programs. These are planned for later, as agents arrive:
+- verification/: CFD audit gates, mesh audit, review checklists, test correlation
+- data-surrogates/: Databricks workflows, surrogate case-count reduction, RDM modernization
+- tooling/: Hangar bays, STAR-CCM+ macro agent, geometry prep
+- metrics/: pilot tracking (simulations per production-ready result, HPC cost, reruns)
 
-2. Colleague report reviews (Aug 15): Reviewing colleagues' reports and sending feedback was on my to-do list that day. Do not report it as done. Treat the whole Aug 15 list as planned work.
+WORK IN STAGES. STOP FOR MY APPROVAL AFTER EACH STAGE.
 
-3. "AI in Aerosciences" slide (Nov 18): I prepared the slide for my senior manager's director-level meeting. I never got an invite, and I don't know whether the slide was shown. Do not say I presented it or that it was presented.
+Stage 1: Survey (read-only, change nothing)
+- List the folders in repos/ and identify which three are the monthly AI meeting, AI teacher and intro to CFD agents. Show me your matches and your reasoning. If you're unsure about any of them, ask me rather than guessing.
+- For each of the three folders, report:
+  - whether it's its own git repo, a worktree, or a plain folder, plus any remotes and uncommitted changes
+  - every hard-coded absolute or relative path that would break after the move, found by searching configs, scripts, AGENTS.md/CLAUDE.md, .codex/.claude settings, shell aliases and launchers
+  - any references to these folders from elsewhere in repos/ or from my ~/.bashrc
+- Propose the exact move plan and the path fixes. Then stop.
 
-4. STAR-CCM+ mesh audit walkthrough (Nov 18): This was a planned walkthrough with agents for a colleague. Do not report it as held.
+Stage 2: Move (after my approval)
+- Before moving any folder with uncommitted changes, ask me whether to commit them first.
+- Create analysis-modernization/ and training/, then move the three folders. Use git-aware moves for worktrees (git worktree move); never copy-and-delete a repo.
+- Apply the path fixes from Stage 1 exactly as approved.
+- Write MOVES.md in analysis-modernization/ listing old path → new path for each folder, plus every file you edited and what changed in it.
+- Stop.
 
-5. CoSim output visualization: I do NOT own CoSim output visualization. I only said I was interested in contributing on the output side and floated a GENHEL output dashboard idea. Remove any "owns output visualization" wording.
+Stage 3: Program notes (after my approval)
+Create analysis-modernization/PROGRAM.md with:
+- Purpose: modernize how analysis is done in Aerosciences — faster through AI and new data and analysis methods, trustworthy because verification is built in.
+- Standard: every result must show how it was checked. Agents speed up the work; engineers stay accountable for results.
+- Sub-programs: the current one and the planned ones listed above, each with a one-line description.
+- Rule: create a sub-program only when its first agent exists.
+Keep it under one page. Then check whether my agents (Codex and Claude Code) actually load a parent-level file when launched from a subfolder, especially for folders that are their own git repos. If they don't, tell me, and propose how each agent should reference PROGRAM.md (for example, one line in its own AGENTS.md). Make no change for this without my approval.
 
-6. CoSim naming: The "Virtual Flight Test" (VFT) name was brainstormed and was never finalized. Call the effort "CoSim" everywhere, and do not use VFT as its name.
+Stage 4: Verify
+- Launch or dry-run each moved agent, or explain how you checked it, and confirm it finds its files, configs and context.
+- Report anything that failed and stop. Do not fix anything I haven't approved.
 
-7. Hangar: I built the parts I could on my personal machine and tested them on personal time. I then ported Hangar to my LM workstation and continued development there. Describe it that way. Do not call it a purely personal-machine project.
-
-8. Tools built on personal time: I built and tested these tools on my personal time. Some were then used heavily in program work:
-   - Program Dashboard Suite: used heavily on HEX.
-   - Parity plot tool: used heavily for Dragonfly plotting, especially parity plots.
-   Report this program use. Do not describe these two tools as side projects with no adoption. For my other personal-time tools (Surrogate Modeling Toolkit, Parametric Optimization Driver, dm-postproc, DataLab, Org Chart tool), the log doesn't confirm program use. Ask me before claiming any.
-
-REMOVE ENTIRELY
-9. Family care leave: Remove every mention of it, including the Sep 7–18 out-of-office entry, the Sep 1 leave request, the "leave requested" label on the Sep 7–13 week, and the related item in the gaps section. Keep the Sep 7–13 Hangar work as normal entries.
-
-10. Viking lander work: Remove every mention of the Viking lander or NASA/SETI volunteer work. Leave it out of every report.
-
-STILL OPEN (ask me before reporting)
-- HEX CDR dates: Later notes say CDR part one finished in mid-May, but June–July chats still treat CDR as upcoming (mid-July, then August). Ask me which review each date refers to.
-- Anything listed under "Gaps to fill or confirm" in the log.
+RULES
+- Never delete anything. If something looks obsolete, list it for me.
+- Touch only the three agent folders, the new program folder, and the specific files named in the approved path fixes.
+- Don't put credentials or tokens in any file you write. If you find tokens in the files you read, report where they are without printing their values.
+- If anything is ambiguous, ask me one question at a time.

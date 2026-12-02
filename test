@@ -1,54 +1,95 @@
-TASK: Create the "Analysis Modernization" program in my repos folder and move three existing agents into it.
+You are a rotorcraft aerodynamics expert. You will not see any figures. Everything below is a written description of presentation slides, with values read approximately from photos of the slides. Treat all numbers as approximate (±10–20%), don't ask for the figures, and flag any conclusion that rests on a single run or sparse data.
 
-CONTEXT
-I'm organizing my agent work folders into programs. This new program covers how analysis gets done across Aerosciences: teaching CFD and AI workflows, verification built into analysis, newer data and analysis methods (Databricks, surrogate modeling to cut case counts), supporting tooling, and measuring the impact.
+== BACKGROUND ==
+- Vehicle: NASA's Dragonfly, a Titan rotorcraft. It is RPM-controlled and has four coaxial pairs; each pair is two stacked, counter-rotating, two-bladed, fixed-pitch rotors.
+- Test: TDT-2a in NASA Langley's Transonic Dynamics Tunnel, run in R-134a heavy gas as a Titan-atmosphere surrogate. The model carried four rotors, R9–R12.
+- Inferred layout (not stated outright on the slides): R9 and R10 are upper rotors; R11 and R12 are lower rotors. R10+R12 form the aft coaxial pair (one slide is titled "Aft Rotor Pair" and sums R10+R12); R9+R11 are probably the forward pair.
+- Angle convention: AOA +90° = pure axial (straight-down) descent; 0° = level forward flight. Runs were made at +90°, +60° and +20°.
+- Run naming: e.g. "R048P516 HG V2.5 AOA+90" = run/point ID, heavy gas, tunnel speed 2.5 m/s, angle +90°. Tunnel speeds were 0, 2.5, 4.5, 6.0 and 7.5 m/s. Within a run, RPM was decreased to sweep to higher descent ratios.
+- Method: measure thrust T, torque Q and power P. Estimate profile power as Cp0 = σ·Cd0/8 and subtract it to get induced power P_ind. Then compute:
+  vi/vh = P_ind·√(2ρA)/T^{3/2} − Vz/vh
+  Vz is the descent velocity, negative in descent. vh is the hover induced velocity.
+- Reference curves plotted on many figures, against Vz/vh from 0 to −2.5 or −3:
+  - Momentum theory, climb branch (dashed): vi/vh = −Vz/2 + √(Vz²/4 + 1), with velocities in units of vh. About 2.8 at −2.5 and 3.3 at −3.
+  - Johnson VRS model (Wayne Johnson, NASA TP-2005-213477, a parametric extension of momentum theory for the mean inflow of an isolated single rotor): vi/vh peaks at about 2.8 near −1.5, then falls steeply toward about 0.5 by −2.5 (windmill-brake state).
+  - Johnson baseline curve: peaks at about 2.0 near −1.6, then drops sharply to about 0.7 near −2.
+  - The same curves expressed as total inflow (vi+Vz)/vh:
+    - VRS model: about 1.0 at hover, rising to about 1.25 near −1.5 (a hump), then plunging below −1 near −2.
+    - Baseline: about 0.9 at hover, flattening to about 0.5 from −0.7 to −1.9, then plunging near −2.
+    - Momentum: about 0.3–0.4 when extended to deep descent.
+  - In Johnson's framework, a hump or plateau in total inflow versus descent rate means lost heave damping, which drives the VRS instability (the helicopter's descent-rate drop).
 
-TARGET STRUCTURE
-repos/
-  analysis-modernization/
-    PROGRAM.md        program-level notes (contents below)
-    training/
-      <monthly AI meeting agent folder>
-      <AI teacher agent folder>
-      <intro to CFD agent folder>
+== SLIDE A: Aft pair (R10+R12 summed), axial descent (+90°) ==
+Ten plots against Vz/vh, covering 0 to −2:
+- Thrust: 100–700 N. Annotations: "Decrease RPM" points toward lower thrust; "Increase V" points toward higher descent ratio.
+- Torque: −5 to 50 Nm.
+- Power and induced power: −500 to 6000 W. Each run is a roughly linear band falling toward zero or negative at high descent ratios.
+- vh: 3–8 m/s.
+- CT: rises from about 0.015 near −0.3 to about 0.05 near −1.8.
+- CQ and CP: about +1.8e-3 near hover, falling through zero near −1.5, about −1.8e-3 near −1.9 (the rotors extract power).
+- vi/vh: measured values stay about 1.2–1.4 from −0.7 to −1.8 and about 1.5 near −0.5. That is far below the Johnson VRS model (~2.8) and baseline (~2.0).
+- Total inflow: falls steadily from about 1.0 near −0.3 through zero near −1.2 to about −0.3 at −1.6, with no hump.
+- Data from different tunnel speeds collapse onto common curves.
 
-Create only training/ for now. Do NOT create empty sub-programs. These are planned for later, as agents arrive:
-- verification/: CFD audit gates, mesh audit, review checklists, test correlation
-- data-surrogates/: Databricks workflows, surrogate case-count reduction, RDM modernization
-- tooling/: Hangar bays, STAR-CCM+ macro agent, geometry prep
-- metrics/: pilot tracking (simulations per production-ready result, HPC cost, reruns)
+== SLIDE B: Four individual rotors, axial descent (+90°) ==
+For each rotor, vi/vh and total inflow against Vz/vh:
+- R9 and R10 (upper):
+  - vi/vh is about 1.2 near hover, rising to about 2.0 at −0.7 and about 2.4–2.8 between −1.2 and −1.8. It tracks the Johnson VRS model and sits slightly above it at −0.5 to −1.0. About 2.0 at −2.3.
+  - Total inflow plateaus at about 1.2–1.3 from 0 to −1.3 (a slight rise near −0.7 to −1.0), then falls through zero near −1.9 to −2.0, reaching about −0.35 at −2.3.
+- R11 and R12 (lower):
+  - vi/vh is about 1.8–1.9 near hover and peaks at about 2.5–2.8 near −0.4 to −0.6. It drops to about 1.5–1.7 between −1.0 and −1.8 (below both Johnson curves), then is about 1.8–2.0 at −2.2.
+  - Total inflow is about 1.8–2.1 at small descent, falling steeply and steadily through zero near −1.4, reaching about −0.3 at −2.2. No plateau.
+- R9 matches R10 and R11 matches R12 closely, so the pattern repeats.
 
-WORK IN STAGES. STOP FOR MY APPROVAL AFTER EACH STAGE.
+== SLIDE C: Four individual rotors, AOA +20° and +60° ==
+Same plot types. Runs: V2.5/V4.5/V6.0/V7.5 at +20°; V4.5 and V7.5 at +60°.
+- +20°, covering Vz/vh 0 to about −1.5:
+  - R9, R11 and R12: vi/vh falls from about 1.0–1.4 near hover to a minimum of about 0.5–0.8 near −0.8, then rises to about 1.1 by −1.5, below all the axial curves.
+  - Total inflow falls to about −0.15 to −0.25 by −0.7 to −1.0 and stays flat to −1.5 (autorotation-like).
+  - R10 (and R12 near −0.3) run higher at low descent: vi/vh about 1.4–2.0 between −0.2 and −0.8. R10's total inflow holds at about 1.3 to −0.9, then drops to about −0.1 at −1.2.
+- +60°, covering Vz/vh −0.6 to −3:
+  - Upper rotors: vi/vh about 2.3–2.7 between −1.0 and −1.6 (near the Johnson VRS peak), about 1.7–1.9 at −2, about 2.2 at −2.4, about 3.3 at −3 (on the dashed momentum line).
+  - Upper rotors' total inflow: about 1.0–1.5 between −0.6 and −1.2, about 0.5 at −1.5, about −0.3 at −2, about −0.1 at −2.4, about +0.3 at −3 (turning back upward).
+  - Lower rotors: mixed. R12 is high (about 2.0–2.7 between −0.8 and −1.2); R11 is about 1.3–1.9.
+  - The points beyond −2 come mainly from one run (V7.5, +60°) and are sparse.
 
-Stage 1: Survey (read-only, change nothing)
-- List the folders in repos/ and identify which three are the monthly AI meeting, AI teacher and intro to CFD agents. Show me your matches and your reasoning. If you're unsure about any of them, ask me rather than guessing.
-- For each of the three folders, report:
-  - whether it's its own git repo, a worktree, or a plain folder, plus any remotes and uncommitted changes
-  - every hard-coded absolute or relative path that would break after the move, found by searching configs, scripts, AGENTS.md/CLAUDE.md, .codex/.claude settings, shell aliases and launchers
-  - any references to these folders from elsewhere in repos/ or from my ~/.bashrc
-- Propose the exact move plan and the path fixes. Then stop.
+== SLIDE D: An engineer's (Daniel's) email, paraphrased ==
+- He believes VRS was detected in TDT-2a through low-frequency blade vibration, but sees it as a symptom and, he predicts, not a material concern in itself. Separating it from the much larger N/rev content at nearby frequencies took heavy signal processing. Injecting vibratory loads into the control-law simulation would "check a box" without exposing the real issue.
+- The real VRS hazard: the pilot feels the drop, adds thrust, and the descent doesn't slow. The tunnel model is bolted down, so thrust can't affect descent rate. A steady thrust dropout should exist but has been elusive, perhaps because induced velocities are low and the tunnel can't run slowly enough.
+- "Region a" matches published VRS boundaries. "Region b" shows the same vibration symptom, and it's unclear whether that's a false positive for vehicle control.
+- His highlighted question: could rear-rotor thrust drop out and cause a nose-up pitch that can't be countered because the rear rotors enter VRS early? Is there any unsteady, cosim-like analysis that captures Region b with the right flow physics and without the model being bolted to a wall?
+- Figures, all scatter maps with Vx/vh from 0 to 2 on the x-axis and Vz/vh from +0.5 to −2.5 on the y-axis. Points lie along straight lines from the origin, one line per angle of attack.
+  - Rear upper rotor and front upper rotor, colored by RMS of blade normal bending at 25% span over 0.2–0.8/rev. High vibration (yellow) is enclosed by dashed boundaries:
+    - Region a: roughly Vx/vh 0 to ~1.2, Vz/vh −0.5 to −1.6. Present on both upper rotors.
+    - Region b: roughly Vx/vh ~0.7–1.5, Vz/vh ~−0.3 to −1.1. Prominent on the rear upper rotor.
+  - Steady net T_aft/T_fwd, colored 0.6–1.0: about 0.95–1.0 in most of the map, dropping to about 0.6–0.7 inside the Region b boundary (a 30–40% steady aft-thrust deficit).
+- Rotor RPMs behind that ratio are not stated.
 
-Stage 2: Move (after my approval)
-- Before moving any folder with uncommitted changes, ask me whether to commit them first.
-- Create analysis-modernization/ and training/, then move the three folders. Use git-aware moves for worktrees (git worktree move); never copy-and-delete a repo.
-- Apply the path fixes from Stage 1 exactly as approved.
-- Write MOVES.md in analysis-modernization/ listing old path → new path for each folder, plus every file you edited and what changed in it.
-- Stop.
+== RELATED LITERATURE ==
+- Marshall et al., 2024 (Penn State; TDT in R-134a plus CFD): Dragonfly's coaxial rotor appears more robust to VRS onset than an isolated single rotor; VRS starts at a higher descent rate.
+- Penn State coaxial descent studies: coaxial rotors may reduce VRS thrust loss and unsteady loading.
+- Johnson's model was built on test data that included two-rotor cases but is calibrated for isolated single rotors.
 
-Stage 3: Program notes (after my approval)
-Create analysis-modernization/PROGRAM.md with:
-- Purpose: modernize how analysis is done in Aerosciences — faster through AI and new data and analysis methods, trustworthy because verification is built in.
-- Standard: every result must show how it was checked. Agents speed up the work; engineers stay accountable for results.
-- Sub-programs: the current one and the planned ones listed above, each with a one-line description.
-- Rule: create a sub-program only when its first agent exists.
-Keep it under one page. Then check whether my agents (Codex and Claude Code) actually load a parent-level file when launched from a subfolder, especially for folders that are their own git repos. If they don't, tell me, and propose how each agent should reference PROGRAM.md (for example, one line in its own AGENTS.md). Make no change for this without my approval.
+== CONCLUSIONS REACHED SO FAR (critique and refine) ==
+1. Summed, the coaxial pair looks far more benign than Johnson predicts. Per rotor, the upper rotors enter VRS about as Johnson predicts, while the lower rotors stay well damped and mask the upper rotors in the sum. Simulations should model each rotor separately.
+2. VRS disappears at +20° and persists at +60° and +90°. The boundary between 20° and 60° hasn't been mapped.
+3. The rise beyond Vz/vh −2 at +60° may be an artifact: low RPM leads to blade stall, so profile drag exceeds the constant-Cd0 estimate and the excess is booked as induced power.
+4. Region b is probably forward-rotor wake hitting the aft rotors (consistent with R10 and R12 running high at +20°), not classic VRS, but it could still matter for pitch control.
+5. A bolted-down tunnel can't show a VRS encounter, but it can supply the inputs to a stability analysis: per-rotor thrust response to descent rate (heave damping) and to RPM (control effectiveness).
+6. Depending on rotor RPM, 0.2–0.8/rev may fall within the flight-control bandwidth, so the vibration may matter in itself.
 
-Stage 4: Verify
-- Launch or dry-run each moved agent, or explain how you checked it, and confirm it finds its files, configs and context.
-- Report anything that failed and stop. Do not fix anything I haven't approved.
+== TASKS ==
+1. Cross-check the data against Johnson's models, including whether a single-rotor model applies to coaxial rotors at all.
+2. Check how vh was defined. If it uses summed thrust over a single disk area, coaxial interference losses are folded into vi/vh.
+3. Assess Daniel's email:
+   - Is Region b VRS, or wake interference?
+   - Can the existing data quantify aft-rotor RPM control effectiveness in Region b, and the pitch-control margin?
+   - How should the vibration signal be used?
+4. Explain profile power, and whether each STAR-CCM+ Virtual Disk method captures it: Blade Element yes, via airfoil Cd tables (as good as the post-stall data); Body Force Propeller only through the supplied torque curve; 1D Momentum no; User Defined depends on the user's code. Propose using blade-element CFD to separate drag torque from induced torque and test the stall hypothesis.
+5. Recommend unsteady free-flight analysis options: closed-loop simulation with per-rotor inflow models fitted to TDT-2a data, including fore-to-aft interference; STAR-CCM+ 6-DOF motion with blade-element disks, spot-checked against blade-resolved runs; free-vortex wake coupled to flight dynamics.
 
-RULES
-- Never delete anything. If something looks obsolete, list it for me.
-- Touch only the three agent folders, the new program folder, and the specific files named in the approved path fixes.
-- Don't put credentials or tokens in any file you write. If you find tokens in the files you read, report where they are without printing their values.
-- If anything is ambiguous, ask me one question at a time.
+== OUTPUTS ==
+1. Elevator summary, 3–4 sentences.
+2. Plain-language narrative of all the slides as one cohesive story.
+3. A 3–4 sentence summary that ties in the vibration detection.
+4. Open questions and recommended next steps.

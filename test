@@ -100,3 +100,18 @@ For each colleague's subfolder (Troy, Sarah, Nathan), report:
 - Whether a mesh and solution exist
 - Any new geometry files (CAD, STEP, etc.) added since 11-28
 Then give me a one-line status per person, so I know where each one is starting today.
+
+
+I'm making one showcase slide about the AI setup guide (the HTML teacher with the embedded agent) for a "how we're using AI" meeting. Mixed audience, mostly non-specialists. Don't build the slide. Give me the raw material:
+
+1. ONE-LINE PITCH: what it is, in under 15 words, no jargon.
+2. WHO IT'S FOR: who uses it and what they'd otherwise struggle with.
+3. HOW IT WORKS: 3–4 steps, from the user's side (what they see and do), one line each.
+4. WHAT THE AGENT DOES: what the embedded agent's role is, what instructions or knowledge it has, and what it will NOT do (guardrails).
+5. HOW IT'S CHECKED: how you know its guidance is correct (tests, a reviewer, versions it was checked against).
+6. PROOF: anything measured — setup time before vs. after, people who've used it, steps or errors it removed. Only real numbers; if none exist, say "none measured." Don't estimate.
+7. STAGE: which stage of the 7-stage agentic journey it took to build, and why in one line.
+8. SCREENSHOTS: 2–3 PNGs at 1920×1080 or larger: (a) the opening view, (b) the agent mid-conversation walking someone through a step, (c) optional: a checklist or progress view. No internal program names, usernames, file paths or tokens visible.
+9. CLIP (optional): a 15–25 second screen recording of the agent guiding one install step, same rules as the screenshots.
+
+Rules: no internal tool or program names (write "approved AI coding tool" instead of product or gateway names). Plain language. Mark anything you're unsure of as [UNSURE].

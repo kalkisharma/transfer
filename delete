@@ -1,0 +1,28 @@
+Set up an end-of-session cost assessment that works in both Claude Code and Codex CLI. Only do the setup now. Don't run an assessment yet.
+
+1. Write a parser script at ~/.ai-cost/session_cost.py. Use Python with the standard library only, and make it run on Windows (PowerShell and Git Bash) and Linux. Use whichever python command works on this machine.
+   - Claude Code: read the current session's JSONL under ~/.claude/projects/<project folder>/. From the assistant entries, add up message.usage: input_tokens, output_tokens, cache_creation_input_tokens, cache_read_input_tokens. Count each API call once, using message.id or requestId, because the log can repeat entries. If the session has subagent transcripts stored separately, include them.
+   - Codex: read the current rollout file under ~/.codex/sessions/, or under $CODEX_HOME if that's set. Use the cumulative totals from the last token_count event: input, cached input, output and reasoning output.
+   - Before you write the parser, open 2 or 3 real log files from each tool and confirm the field names. If my description of the format doesn't match what's on disk, go with what's on disk.
+   - Treat the most recently modified log for the current project as the current session. Accept --session <id or path> to override that.
+   - Price tokens per model from ~/.ai-cost/rates.json, in dollars per million tokens for input, output, cache write and cache read. Create the file with placeholder values and ask me for the real rates. Never guess a price. If a model has no rate, print the token counts and "rate missing".
+   - Print one line: tool, session id, model(s), tokens by type, dollar cost.
+   - With --log <label>, also append a row to ~/.ai-cost/ledger.csv: timestamp, tool, project path, session id, label, tokens by type, cost.
+
+2. Verify the parser. Run it on one past Claude Code session and compare the result to /cost. Run it on one past Codex session and compare to /status. Show me both comparisons. If either is off by more than a few percent, find out why before you go on.
+
+3. Add the rule below to ~/.claude/CLAUDE.md and ~/.codex/AGENTS.md. Create a file if it's missing, and keep whatever is already in it.
+
+   ## End of session
+   When I say "end session" or "wrap up":
+   1. Run `session_cost.py --log work`. This is the cost of the work itself.
+   2. Write the session entry in the project's LOG.md. Create the file if there isn't one. Include:
+      - what we built or changed (files and deliverables) and what's still open
+      - the cost line from step 1, the cost per deliverable, what drove the cost (cold-cache rereads, dead ends, large file reads), and whether the result was worth it
+      Ask me how long this would have taken by hand. Don't estimate that yourself.
+   3. Run `session_cost.py --log final`. Add only the final total and the wrap-up overhead (final minus work) to the entry. No further analysis.
+   Never ask me to run /cost or /status.
+
+4. Find every existing instruction that tells me to run /cost at session end, in project CLAUDE.md files, AGENTS.md files or LOG instructions, and replace it with the rule above.
+
+When you're done, show me the script, rates.json and the rule text.
